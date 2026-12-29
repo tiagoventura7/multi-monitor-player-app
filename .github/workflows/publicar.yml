@@ -1,0 +1,30 @@
+name: Publicar
+# Publica uma pre-release sempre que a versão em app/build.gradle.kts muda no ramo main.
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+concurrency: publicar
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: v
+        run: |
+          V=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          echo "v=$V" >> "$GITHUB_OUTPUT"
+          if gh release view "v$V" >/dev/null 2>&1; then echo "nova=nao" >> "$GITHUB_OUTPUT"; else echo "nova=sim" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.v.outputs.nova == 'sim'
+        uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 17 }
+      - if: steps.v.outputs.nova == 'sim'
+        env:
+          V: ${{ steps.v.outputs.v }}
+        run: |
+          ./gradlew --no-daemon testDebugUnitTest assembleRelease
+          mkdir out; cp app/build/outputs/apk/release/app-release.apk "out/MMP-App-$V.apk"
+          gh release create "v$V" out/*.apk --target "$GITHUB_SHA" --prerelease --title "MMP App $V" --notes-file docs/release-notes.md
