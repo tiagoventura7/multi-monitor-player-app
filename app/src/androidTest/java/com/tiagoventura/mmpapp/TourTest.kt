@@ -54,7 +54,7 @@ class TourTest {
     }
 
     @Test fun b_enderecoEChave() {
-        fun escreve(s: String) { val e = dev.wait(Until.findObject(By.clazz("android.widget.EditText")), 8000); assertNotNull(e); e.text = s; need("Abrir").let { dev.findObject(By.text(java.util.regex.Pattern.compile("(?i)abrir"))).click() } }
+        fun escreve(s: String) { val e = dev.wait(Until.findObject(By.clazz("android.widget.EditText")), 8000); assertNotNull(e); e.text = s; dev.wait(Until.findObject(By.text(java.util.regex.Pattern.compile("(?i)abrir"))), 8000).click() }
         need("Introduzir endereço").click(); escreve("10.0.2.2:8082")
         need("Chave do servidor"); shot("chave"); escreve("errada"); need("8082"); need("pede chave")
         need("10.0.2.2:8082").click(); need("Chave do servidor"); escreve("abc"); need("Player de teste", 30000); need("ligado")
