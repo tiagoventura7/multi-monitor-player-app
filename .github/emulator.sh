@@ -1,0 +1,29 @@
+#!/bin/bash
+# Players falsos na máquina anfitriã, percurso de teste no emulador e capturas.
+set -x
+mkdir -p shots
+cat > /tmp/ctl.py <<'P'
+import socket, subprocess, sys
+def up(): return subprocess.Popen([sys.executable, ".github/player_falso.py", "8080"])
+subprocess.Popen([sys.executable, ".github/player_falso.py", "8082", "abc"])
+p = up(); s = socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); s.bind(("0.0.0.0", 8099)); s.listen()
+while True:
+    c, _ = s.accept(); m = c.recv(20).decode(); c.close(); p.kill(); p.wait()
+    if m == "volta": p = up()
+P
+python3 /tmp/ctl.py > shots/falso.txt 2>&1 &
+P=com.tiagoventura.mmpapp
+adb shell settings put global hide_error_dialogs 1
+sleep 15
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+adb shell cmd locale set-app-locales $P --locales pt-PT
+adb logcat -c
+adb shell am instrument -w $P.test/androidx.test.runner.AndroidJUnitRunner | tee shots/testes.txt
+adb logcat -d -s TOUR RESULT AndroidRuntime MMP > shots/log.txt
+adb pull /sdcard/shots shots/ecras
+# A versão final (reduzida pelo R8) também tem de abrir e encontrar.
+adb uninstall $P.test; adb uninstall $P; adb install app/build/outputs/apk/release/app-release.apk; adb logcat -c
+adb shell monkey -p $P -c android.intent.category.LAUNCHER 1; sleep 15
+adb logcat -d -s AndroidRuntime MMP | tee shots/final.txt; adb exec-out screencap -p > shots/final.png
+cat shots/log.txt; grep -q "^OK" shots/testes.txt && grep -q "encontrado 10.0.2.2:8080" shots/final.txt

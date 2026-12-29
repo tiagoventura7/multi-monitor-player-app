@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Multi-Monitor Player</string>
+    <string name="computers">Computers on the network</string>
+    <string name="searching">Searching %s…</string>
+    <string name="watching">Watching %s</string>
+    <string name="no_lan">No local network. Turn on Wi-Fi and join the same network as the computer.</string>
+    <string name="none_title">No computer found yet</string>
+    <string name="none_help">In Multi-Monitor Player, on the computer:\n\n1.  Open “Web server” and turn it on.\n2.  Accept the firewall request, if it appears.\n3.  Check that the phone and the computer are on the same network.\n\nThe computer appears here by itself.</string>
+    <string name="again">Search again</string>
+    <string name="address">Enter address</string>
+    <string name="address_hint">192.168.1.50:8080</string>
+    <string name="address_bad">No Multi-Monitor Player answered at %s</string>
+    <string name="open">Open</string>
+    <string name="cancel">Cancel</string>
+    <string name="back">Back to the list</string>
+    <string name="reload">Reload</string>
+    <string name="key_title">Web server key</string>
+    <string name="key_text">%s asks for the key set in its “Web server” window.</string>
+    <string name="key_bad">That key was not accepted</string>
+    <string name="needs_key">needs a key</string>
+    <string name="offline">No connection to %s</string>
+    <string name="offline_text">Opens again by itself as soon as the computer answers.</string>
+    <string name="no_app">No app can do this</string>
+    <plurals name="outputs"><item quantity="one">%d output</item><item quantity="other">%d outputs</item></plurals>
+</resources>

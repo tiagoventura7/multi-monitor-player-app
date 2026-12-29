@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="computers">Computadores na rede</string>
+    <string name="searching">A procurar em %s…</string>
+    <string name="watching">Atento à rede %s</string>
+    <string name="no_lan">Sem rede local. Ligue o Wi-Fi e entre na mesma rede do computador.</string>
+    <string name="none_title">Ainda não foi encontrado nenhum computador</string>
+    <string name="none_help">No Multi-Monitor Player, no computador:\n\n1.  Abra «Servidor web» e ligue o web server.\n2.  Aceite o pedido da firewall, se aparecer.\n3.  Confirme que o telemóvel e o computador estão na mesma rede.\n\nO computador aparece aqui sozinho.</string>
+    <string name="again">Procurar de novo</string>
+    <string name="address">Introduzir endereço</string>
+    <string name="address_bad">Nenhum Multi-Monitor Player respondeu em %s</string>
+    <string name="open">Abrir</string>
+    <string name="cancel">Cancelar</string>
+    <string name="back">Voltar à lista</string>
+    <string name="reload">Recarregar</string>
+    <string name="key_title">Chave do servidor web</string>
+    <string name="key_text">%s pede a chave definida na janela «Servidor web».</string>
+    <string name="key_bad">Essa chave não foi aceite</string>
+    <string name="needs_key">pede chave</string>
+    <string name="offline">Sem ligação a %s</string>
+    <string name="offline_text">Volta a abrir sozinho assim que o computador responder.</string>
+    <string name="no_app">Nenhuma app consegue fazer isto</string>
+    <plurals name="outputs"><item quantity="one">%d output</item><item quantity="many">%d outputs</item><item quantity="other">%d outputs</item></plurals>
+</resources>
