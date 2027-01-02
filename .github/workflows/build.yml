@@ -28,6 +28,8 @@ jobs:
           profile: pixel_6
           disable-animations: true
           script: bash .github/emulator.sh
+        env:
+          VOLTAS: ${{ contains(github.event.head_commit.message, '[voltas]') && 4 || 1 }}
       - if: always()
         uses: actions/upload-artifact@v5
         with: { name: capturas, path: shots }

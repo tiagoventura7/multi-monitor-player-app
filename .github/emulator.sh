@@ -20,12 +20,13 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb shell cmd locale set-app-locales $P --locales pt-PT
 adb logcat -c
-adb shell am instrument -w $P.test/androidx.test.runner.AndroidJUnitRunner | tee shots/testes.txt
+# Várias voltas seguidas, para apanhar falhas intermitentes (VOLTAS=1 numa execução normal).
+for v in $(seq ${VOLTAS:-1}); do adb shell am instrument -w $P.test/androidx.test.runner.AndroidJUnitRunner; done | tee shots/testes.txt
 adb logcat -d -s TOUR RESULT AndroidRuntime MMP > shots/log.txt
-adb logcat -d -b main,system,crash | tail -6000 > shots/logcat.txt
+adb logcat -d -b main,system,crash | tail -40000 > shots/logcat.txt
 adb pull /sdcard/shots shots/ecras
 # A versão final (reduzida pelo R8) também tem de abrir e encontrar.
 adb uninstall $P.test; adb uninstall $P; adb install app/build/outputs/apk/release/app-release.apk; adb logcat -c
 adb shell monkey -p $P -c android.intent.category.LAUNCHER 1; sleep 15
 adb logcat -d -s AndroidRuntime MMP | tee shots/final.txt; adb exec-out screencap -p > shots/final.png
-cat shots/log.txt; grep -q "^OK" shots/testes.txt && grep -q "encontrado 10.0.2.2:8080" shots/final.txt
+cat shots/log.txt; [ "$(grep -c "^OK" shots/testes.txt)" = "${VOLTAS:-1}" ] && grep -q "encontrado 10.0.2.2:8080" shots/final.txt
