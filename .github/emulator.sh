@@ -11,7 +11,7 @@ while True:
     c, _ = s.accept(); m = c.recv(20).decode(); c.close(); p.kill(); p.wait()
     if m == "volta": p = up()
 P
-python3 /tmp/ctl.py > shots/falso.txt 2>&1 &
+python3 /tmp/ctl.py >> shots/falso.txt 2>&1 &
 P=com.tiagoventura.mmpapp
 adb shell settings put global hide_error_dialogs 1
 sleep 15
@@ -21,7 +21,7 @@ adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb shell cmd locale set-app-locales $P --locales pt-PT
 adb logcat -c
 # Várias voltas seguidas, para apanhar falhas intermitentes (VOLTAS=1 numa execução normal).
-for v in $(seq ${VOLTAS:-1}); do adb shell am instrument -w $P.test/androidx.test.runner.AndroidJUnitRunner; done | tee shots/testes.txt
+for v in $(seq ${VOLTAS:-1}); do adb shell pm clear $P >/dev/null; adb shell cmd locale set-app-locales $P --locales pt-PT; adb shell am instrument -w $P.test/androidx.test.runner.AndroidJUnitRunner; done | tee shots/testes.txt
 adb logcat -d -s TOUR RESULT AndroidRuntime MMP > shots/log.txt
 adb logcat -d -b main,system,crash | tail -40000 > shots/logcat.txt
 adb pull /sdcard/shots shots/ecras
