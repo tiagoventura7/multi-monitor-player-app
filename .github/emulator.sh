@@ -15,12 +15,14 @@ python3 /tmp/ctl.py > shots/falso.txt 2>&1 &
 P=com.tiagoventura.mmpapp
 adb shell settings put global hide_error_dialogs 1
 sleep 15
+ss -ltnp | grep -E '80(80|82|99)' >> shots/falso.txt
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb shell cmd locale set-app-locales $P --locales pt-PT
 adb logcat -c
 adb shell am instrument -w $P.test/androidx.test.runner.AndroidJUnitRunner | tee shots/testes.txt
 adb logcat -d -s TOUR RESULT AndroidRuntime MMP > shots/log.txt
+adb logcat -d -b main,system,crash | tail -6000 > shots/logcat.txt
 adb pull /sdcard/shots shots/ecras
 # A versão final (reduzida pelo R8) também tem de abrir e encontrar.
 adb uninstall $P.test; adb uninstall $P; adb install app/build/outputs/apk/release/app-release.apk; adb logcat -c
