@@ -1,13 +1,11 @@
-Primeira versão da app Android do [Multi-Monitor Player](https://github.com/tiagoventura7/multi-monitor-player).
+### Corrigido
 
-- **Encontra sozinha** os computadores da rede com o servidor web do player ligado, e abre a interface ao tocar num deles.
-- Procura pelo anúncio mDNS (qualquer porta) e percorre a rede local na porta 8080. Para outras redes há **Introduzir endereço**.
-- Se o servidor tiver chave, pede-a uma vez e guarda-a.
-- Ecrã sempre ligado enquanto a interface está aberta. Se a página não abrir por falta de ligação, tenta de novo sozinha.
-- Em português, e em inglês nos telemóveis noutros idiomas.
+- **As «Basic Settings» abrem sem password.** A app estava a pedir a password para entrar em qualquer computador com a Release Candidate 10 ou mais recente do player. Agora abre logo; só as «Advanced Settings» a pedem, na própria página.
+- O gesto de recuar fecha o pedido de password e os menus da página, e volta das «Advanced Settings» às «Basic Settings» antes de sair para a lista.
+- O nome `.local` do computador aparece na lista a partir do anúncio que o player faz na rede.
 
-**Instalar:** descarregar o ficheiro `.apk` e abri-lo no telemóvel ou tablet. Precisa de Android 8 ou superior.
+A app já não guarda nem envia a password nos players recentes. Com players mais antigos, que têm uma só chave para toda a página, continua a pedi-la.
+
+**Instalar:** descarregar o ficheiro `.apk` e abri-lo no telemóvel ou tablet. Instala-se por cima da 0.1.0. Precisa de Android 8 ou superior.
 
 **Antes de abrir:** no computador, em «Servidor web», ligar o web server e aceitar o pedido da firewall.
-
-Testada num emulador Android 14 com um player simulado; falta a confirmação em telemóveis reais.
