@@ -74,6 +74,12 @@ object Proto {
         Info(o.optString("release"), o.optJSONArray("outputs")?.length() ?: 0)
     }.getOrNull()
 
+    /** /basic/state: a página inicial sem password dos players recentes. Nulo se a resposta não for dessas. */
+    fun basicOutputs(r: Reply?): Int? = if (r?.code != 200) null else runCatching { JSONObject(r.body).getJSONArray("outs").length() }.getOrNull()
+
+    /** O nome .local que vem dentro do anúncio mDNS: "Multi-Monitor Player regie (2)" -> "regie". */
+    fun announcedHost(service: String) = mdnsName(service).removePrefix(APP).removePrefix("MMP ").trim().replace(Regex(" \\(\\d+\\)$"), "")
+
     /** Nome .local e todos os IPs que o próprio player anuncia: servem para não repetir um computador com duas placas. */
     fun urls(json: String): Pair<String, List<String>> = runCatching {
         val a = JSONObject(json).optJSONArray("urls") ?: return@runCatching "" to emptyList<String>()

@@ -21,7 +21,7 @@ A lista atualiza-se sozinha. Um computador noutra rede (outra VLAN, por exemplo)
 ## O que mais faz
 
 - Funciona em redes Wi-Fi sem Internet, mesmo com os dados móveis ligados.
-- Se o servidor tiver chave, pede-a uma vez e guarda-a no telemóvel.
+- As «Basic Settings» do player abrem logo, sem password. Só as «Advanced Settings» a pedem, na própria página.
 - Envio de ficheiros para o player, como no browser.
 - Ecrã sempre ligado enquanto a interface está aberta. Se a página não abrir por falta de ligação, tenta de novo sozinha.
 - Em português, e em inglês nos telemóveis noutros idiomas.

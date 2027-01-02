@@ -19,7 +19,7 @@ import java.net.ServerSocket
 import java.net.Socket
 import kotlin.concurrent.thread
 
-/** O emulator.sh deixa dois players falsos na máquina anfitriã (10.0.2.2): porta 8080, e 8082 com a chave "abc". */
+/** O emulator.sh deixa dois players falsos na máquina anfitriã (10.0.2.2): porta 8080 (recente, password "abc" nas avançadas) e 8082 (antigo, chave "abc" em tudo). */
 @RunWith(AndroidJUnit4::class)
 class TourTest {
     private val ins = InstrumentationRegistry.getInstrumentation()
@@ -39,16 +39,22 @@ class TourTest {
     }
 
     @Test fun a_encontrarEAbrir() {
-        need("10.0.2.2:8080", 30000); need("Beta V0.121"); need("2 outputs"); shot("lista")
-        need("10.0.2.2:8080").click(); need("Player de teste", 30000); need("ligado"); shot("pagina")
-        // Recuar: fecha primeiro o menu, depois a página DMX, e só então volta à lista.
+        need("10.0.2.2:8080", 30000); need("2 outputs"); assertNull("não devia pedir chave", text("pede chave", 1000)); shot("lista")
+        // As «Basic Settings» abrem logo, sem a app pedir password nenhuma.
+        need("10.0.2.2:8080").click(); need("Basic Settings", 30000); need("ligado"); assertNull(text("Chave do servidor", 1000)); shot("basic")
+        need("Inserir ficheiros").click(); assertTrue("o seletor não abriu", dev.wait(Until.hasObject(By.pkg(java.util.regex.Pattern.compile(".*documentsui.*"))), 15000)); dev.pressBack(); need("Basic Settings")
+        dev.setOrientationLeft(); Thread.sleep(1500); need("Basic Settings"); dev.setOrientationNatural(); Thread.sleep(1500); dev.unfreezeRotation()
+        // Só as «Advanced Settings» pedem a password, na própria página. Recuar fecha o pedido.
+        need("Abrir avancadas").click(); need("Password das avancadas"); shot("password-avancadas")
+        dev.pressBack(); Thread.sleep(800); if (text("Password das avancadas", 500) != null) dev.pressBack()      // (o primeiro pode só fechar o teclado)
+        assertTrue("o pedido não fechou", dev.wait(Until.gone(By.textContains("Password das avancadas")), 8000)); need("Basic Settings")
+        need("Abrir avancadas").click(); need("Password das avancadas"); val e = dev.wait(Until.findObject(By.clazz("android.widget.EditText")), 8000); assertNotNull(e); e.text = "abc"; need("Entrar").click()
+        need("Player de teste"); need("ligado"); shot("avancadas")
+        // Recuar nas avançadas: menu, página DMX, avançadas, Basic Settings.
         need("Abrir menu").click(); need("Menu aberto"); dev.pressBack(); assertTrue("o menu não fechou", dev.wait(Until.gone(By.textContains("Menu aberto")), 8000)); need("Player de teste")
-        need("DMX").click(); need("Janela DMX"); dev.pressBack(); need("Player de teste")
-        // Enviar ficheiros abre o seletor do Android.
-        need("Enviar ficheiros").click(); assertTrue("o seletor não abriu", dev.wait(Until.hasObject(By.pkg(java.util.regex.Pattern.compile(".*documentsui.*"))), 15000)); shot("ficheiros"); dev.pressBack(); need("Player de teste")
-        dev.setOrientationLeft(); Thread.sleep(1500); shot("deitado"); need("Player de teste"); dev.setOrientationNatural(); Thread.sleep(1500); dev.unfreezeRotation()
+        need("DMX").click(); need("Janela DMX"); dev.pressBack(); need("Player de teste"); dev.pressBack(); need("Basic Settings")
         // O computador desaparece e volta: a página reabre sozinha.
-        host("para"); dev.findObject(By.desc("Recarregar")).click(); need("Sem ligação"); shot("sem-ligacao"); host("volta"); need("Player de teste", 30000)
+        host("para"); dev.findObject(By.desc("Recarregar")).click(); need("Sem ligação"); shot("sem-ligacao"); host("volta"); need("Basic Settings", 30000)
         dev.pressBack(); need("Computadores na rede")
         host("para"); assertTrue("não saiu da lista", dev.wait(Until.gone(By.text("10.0.2.2:8080")), 25000)); shot("vazia"); host("volta"); need("10.0.2.2:8080", 40000)
     }
@@ -74,6 +80,6 @@ class TourTest {
             override fun onServiceUnregistered(i: NsdServiceInfo) {}
             override fun onUnregistrationFailed(i: NsdServiceInfo, e: Int) {}
         })
-        need(":9190", 40000); need("Beta mDNS"); shot("mdns")
+        need(":9190", 40000); need("Beta mDNS"); need("regie.local"); shot("mdns")
     }
 }

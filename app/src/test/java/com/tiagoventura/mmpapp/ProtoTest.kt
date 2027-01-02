@@ -30,6 +30,11 @@ class ProtoTest {
         val u = Proto.urls("""{"urls":["http://mmp.local:8080/","http://192.168.1.5:8080/","http://10.0.0.5:8080/"]}""")
         assertEquals("mmp.local", u.first); assertEquals(listOf("192.168.1.5", "10.0.0.5"), u.second); assertEquals("", Proto.urls("{}").first)
     }
+    @Test fun basicSettings() {
+        assertEquals(2, Proto.basicOutputs(Proto.Reply(200, """{"items":[],"outs":[{},{}],"sig":"x"}""")))
+        assertNull(Proto.basicOutputs(Proto.Reply(403, """{"ok":false,"error":"key"}"""))); assertNull(Proto.basicOutputs(Proto.Reply(200, "{}"))); assertNull(Proto.basicOutputs(null))
+        assertEquals("regie", Proto.announcedHost("Multi-Monitor\\032Player\\032regie (2)")); assertEquals("mmp", Proto.announcedHost("MMP mmp"))
+    }
     @Test fun nomes() {
         assertTrue(Proto.announced("Multi-Monitor\\032Player\\032mmp")); assertTrue(Proto.announced("MMP regie (2)")); assertFalse(Proto.announced("Impressora"))
         val q = Proto.nbQuery(); assertEquals(50, q.size)

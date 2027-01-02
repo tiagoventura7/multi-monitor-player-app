@@ -186,7 +186,12 @@ class Finder(ctx: Context, private val changed: () -> Unit) {
             override fun onServiceResolved(s: NsdServiceInfo) {
                 val a = if (Build.VERSION.SDK_INT >= 34) s.hostAddresses else listOfNotNull(s.host)
                 ui.post {
-                    for (x in a) if (x is Inet4Address && !x.isLoopbackAddress) probe(x.hostAddress!!, s.port)
+                    val ips = a.filter { it is Inet4Address && !it.isLoopbackAddress }.map { it.hostAddress!! }; val name = Proto.announcedHost(s.serviceName ?: i.serviceName)
+                    for (x in ips) {
+                        // O Windows e o player anunciam cada um o seu: fica o que trouxer mais endereços.
+                        if (ips.size >= (hints["$x:${s.port}"]?.second?.size ?: 0)) hints["$x:${s.port}"] = name to ips
+                        probe(x, s.port)
+                    }
                     done.run()
                 }
             }
@@ -217,7 +222,7 @@ class Finder(ctx: Context, private val changed: () -> Unit) {
         if (!busy.add(id)) return
         try {
             // Já na lista: basta atualizar, sem voltar a pedir a página.
-            known[id]?.let { it.lan = lan; refresh(it); ui.post { changed() }; return }
+            known[id]?.let { it.lan = lan; refresh(it); ui.post { join(it); changed() }; return }
             val pc = build(ip, port, lan, timeout) ?: return
             ui.post { if (running) add(pc) }
         } finally { busy.remove(id) }
@@ -231,6 +236,12 @@ class Finder(ctx: Context, private val changed: () -> Unit) {
         changed(); return r
     }
 
+    /** O anúncio pode chegar depois de o varrimento ter encontrado as duas placas do mesmo computador: fica só uma. */
+    private fun join(pc: Pc) {
+        if (pc.ips.size < 2 || found[pc.id] !== pc) return
+        for (o in found.values.toList()) if (o !== pc && o.port == pc.port && o.ips.toSet() == pc.ips.toSet()) { found.remove(o.id); known.remove(o.id) }
+    }
+
     private fun build(ip: String, port: Int, lan: Lan?, timeout: Int): Pc? {
         if (!Proto.isPlayer(get(ip, port, lan, "/", timeout, 300_000))) return null
         return Pc(ip, port, lan).also { refresh(it) }
@@ -238,6 +249,17 @@ class Finder(ctx: Context, private val changed: () -> Unit) {
 
     /** Versão, outputs, nome .local e se a chave guardada serve. Chamar fora da thread principal. */
     fun refresh(pc: Pc) {
+        hints[pc.id]?.let { pc.host = it.first; pc.ips = it.second }
+        // Players recentes: a página inicial («Basic Settings») abre sem password. Só as «Advanced Settings» a pedem, e é a própria
+        // página que o faz. A app não a pede, não a guarda e não a envia.
+        val b = get(pc.ip, pc.port, pc.lan, "/basic/state", 3000, 4_000_000) ?: return
+        val outs = Proto.basicOutputs(b)
+        if (outs != null) {
+            pc.needsKey = false; pc.outputs = outs; pc.release = ""
+            if (key(pc).isNotEmpty()) prefs.edit().remove("key ${pc.id}").apply()
+            return
+        }
+        // Players anteriores: uma só página, com uma chave opcional para tudo.
         val k = key(pc)
         val a = get(pc.ip, pc.port, pc.lan, "/api/state", 3000, 4_000_000, k)
         pc.needsKey = a?.code == 403
@@ -246,9 +268,11 @@ class Finder(ctx: Context, private val changed: () -> Unit) {
         // A lista de endereços do player não muda enquanto ele corre: pede-se só uma vez por computador.
         val known = seenUrls[pc.id]
         val u = known ?: get(pc.ip, pc.port, pc.lan, "/web/api/state", 5000, 8_000_000, k)?.takeIf { it.code == 200 }?.let { Proto.urls(it.body) }?.also { seenUrls[pc.id] = it }
-        if (u != null) { pc.host = u.first.removeSuffix(".local"); pc.ips = u.second }
+        if (u != null && u.second.isNotEmpty()) { pc.host = u.first.removeSuffix(".local"); pc.ips = u.second }
     }
     private val known = ConcurrentHashMap<String, Pc>()
+    /** O que o anúncio mDNS disse de cada endereço: nome .local e todos os IPs do computador. */
+    private val hints = ConcurrentHashMap<String, Pair<String, List<String>>>()
     private val seenUrls = ConcurrentHashMap<String, Pair<String, List<String>>>()
 
     fun answers(pc: Pc) = Proto.isPlayer(get(pc.ip, pc.port, pc.lan, "/", 2000, 300_000))

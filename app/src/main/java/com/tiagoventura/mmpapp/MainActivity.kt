@@ -59,6 +59,7 @@ class MainActivity : Activity() {
     private var page: LinearLayout? = null
     private var bar: View? = null
     private var lost: View? = null
+    private var failed: String? = null
     private var pick: ValueCallback<Array<Uri>>? = null
 
     private val fg = Color.rgb(0xe8, 0xea, 0xee); private val muted = Color.rgb(0x9a, 0xa1, 0xac)
@@ -94,9 +95,11 @@ class MainActivity : Activity() {
     private fun back() {
         val w = web ?: run { moveTaskToBack(true); return }
         if (lost != null) { showHome(); return }
-        // Primeiro fecha o menu ou painel aberto na página; depois recua (por exemplo da página DMX); por fim volta à lista.
-        w.evaluateJavascript("(()=>{const s=document.querySelector('#sheet.on'),x=document.querySelector('#sh_x');if(s&&x){x.click();return 1}return 0})()") { r ->
-            if (web === w && r != "1") { if (w.canGoBack()) w.goBack() else showHome() }
+        // Primeiro fecha o que estiver aberto na página (password, menus, painéis); depois recua (das «Advanced Settings» ou do DMX
+        // para a página inicial); e da página inicial volta à lista.
+        w.evaluateJavascript("(()=>{const q=s=>document.querySelector(s);if(q('#sheet.on')&&q('#sh_x')){q('#sh_x').click();return 1}" +
+            "if(q('#mask.on')&&q('#b_cancel')){q('#b_cancel').click();return 1}let n=0;for(const s of ['#cmenu','#lmenu']){const e=q(s);if(e&&e.style.display==='block'){e.style.display='none';n=1}}return n})()") { r ->
+            if (web === w && r != "1") { if (w.canGoBack() && (Uri.parse(w.url ?: "").path ?: "/") != "/") w.goBack() else showHome() }
         }
     }
 
@@ -211,7 +214,7 @@ class MainActivity : Activity() {
                 return true
             }
             override fun onPageStarted(v: WebView, u: String, i: android.graphics.Bitmap?) { bad = false }
-            override fun onReceivedError(v: WebView, r: WebResourceRequest, e: WebResourceError) { if (r.isForMainFrame) { bad = true; showLost(p) } }
+            override fun onReceivedError(v: WebView, r: WebResourceRequest, e: WebResourceError) { if (r.isForMainFrame) { bad = true; failed = r.url.toString(); showLost(p) } }
             override fun onPageFinished(v: WebView, u: String) { if (!bad) hideLost() }
             override fun onRenderProcessGone(v: WebView, d: RenderProcessGoneDetail): Boolean { if (web === v) showHome(); return true }
         }
@@ -259,7 +262,7 @@ class MainActivity : Activity() {
             val p = pc ?: return; val self = this
             finder.background {
                 val ok = finder.answers(p)
-                ui.post { if (pc === p && lost != null) { if (ok) web?.loadUrl(url(p)); ui.removeCallbacks(self); ui.postDelayed(self, 2500) } }
+                ui.post { if (pc === p && lost != null) { if (ok) web?.loadUrl(failed ?: url(p)); ui.removeCallbacks(self); ui.postDelayed(self, 2500) } }
             }
         }
     }
@@ -269,7 +272,7 @@ class MainActivity : Activity() {
         hideLost(); pick?.onReceiveValue(null); pick = null
         page?.let { root.removeView(it) }
         web?.let { (it.parent as? ViewGroup)?.removeView(it); it.resumeTimers(); it.destroy() }
-        web = null; page = null; bar = null; pc = null
+        failed = null; web = null; page = null; bar = null; pc = null
         window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
     }
 

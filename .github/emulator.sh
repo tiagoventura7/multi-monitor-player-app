@@ -4,8 +4,8 @@ set -x
 mkdir -p shots
 cat > /tmp/ctl.py <<'P'
 import socket, subprocess, sys
-def up(): return subprocess.Popen([sys.executable, ".github/player_falso.py", "8080"])
-subprocess.Popen([sys.executable, ".github/player_falso.py", "8082", "abc"])
+def up(): return subprocess.Popen([sys.executable, ".github/player_falso.py", "8080", "abc"])
+subprocess.Popen([sys.executable, ".github/player_falso.py", "8082", "abc", "antigo"])
 p = up(); s = socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); s.bind(("0.0.0.0", 8099)); s.listen()
 while True:
     c, _ = s.accept(); m = c.recv(20).decode(); c.close(); p.kill(); p.wait()
