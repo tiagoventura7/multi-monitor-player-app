@@ -1,0 +1,109 @@
+--------- beginning of main
+01-02 11:51:00.953  3762  3762 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 11:51:00.958  3762  3762 I AndroidRuntime: Using default boot image
+01-02 11:51:00.958  3762  3762 I AndroidRuntime: Leaving lock profiling enabled
+01-02 11:51:01.249  3762  3762 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+01-02 11:51:04.763  3804  3804 I MMP     : encontrado 10.0.2.2:8080
+01-02 11:51:05.951  3804  4229 I RESULT  : registado Multi-Monitor Player regie
+01-02 11:51:06.056  3804  3804 I MMP     : encontrado 10.0.2.16:9190
+01-02 11:51:06.597  3804  3804 I MMP     : varrimento de 253 endereços em 1 rede(s)
+01-02 11:51:09.110  3804  3909 I TOUR    : mdns
+01-02 11:51:11.925  3804  3804 I MMP     : encontrado 10.0.2.2:8080
+01-02 11:51:12.183  3804  3804 I MMP     : encontrado 10.0.2.16:9190
+01-02 11:51:14.307  3804  3804 I MMP     : varrimento de 253 endereços em 1 rede(s)
+01-02 11:51:16.263  3804  3804 I MMP     : encontrado 10.0.2.2:8082
+01-02 11:51:20.310  3804  3909 I TOUR    : chave
+01-02 11:51:31.227  3804  3804 I MMP     : encontrado 10.0.2.2:8080
+01-02 11:51:31.291  3804  3804 I MMP     : encontrado 10.0.2.2:8082
+01-02 11:51:31.425  3804  3804 I MMP     : encontrado 10.0.2.16:9190
+01-02 11:51:33.138  3804  3804 I MMP     : varrimento de 253 endereços em 1 rede(s)
+01-02 11:51:39.262  3804  3909 I TOUR    : lista
+01-02 11:51:43.610  3804  3909 I TOUR    : basic
+01-02 11:51:55.744  3804  3909 I TOUR    : password-avancadas
+01-02 11:52:00.460  3804  3909 I TOUR    : avancadas
+01-02 11:52:07.957  3804  3909 I TOUR    : sem-ligacao
+01-02 11:52:14.601  3804  3804 I MMP     : varrimento de 253 endereços em 1 rede(s)
+01-02 11:52:24.158  3804  3909 I TOUR    : vazia
+01-02 11:52:32.591  3804  3804 I MMP     : encontrado 10.0.2.2:8080
+01-02 11:52:34.398  3762  3762 I AndroidRuntime: VM exiting with result code 0.
+01-02 11:52:34.847  6566  6566 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 11:52:34.850  6566  6566 I AndroidRuntime: Using default boot image
+01-02 11:52:34.850  6566  6566 I AndroidRuntime: Leaving lock profiling enabled
+01-02 11:52:35.037  6566  6566 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+01-02 11:52:36.970  6592  6592 I MMP     : encontrado 10.0.2.2:8080
+01-02 11:52:38.239  6592  6592 I MMP     : varrimento de 253 endereços em 1 rede(s)
+01-02 11:52:38.599  6592  6744 I RESULT  : registado Multi-Monitor Player regie
+01-02 11:52:38.610  6592  6592 I MMP     : encontrado 10.0.2.16:9190
+01-02 11:52:40.354  6592  6612 I TOUR    : mdns
+01-02 11:52:42.107  6592  6592 I MMP     : encontrado 10.0.2.16:9190
+01-02 11:52:42.586  6592  6592 I MMP     : encontrado 10.0.2.2:8080
+01-02 11:52:44.097  6592  6592 I MMP     : varrimento de 253 endereços em 1 rede(s)
+01-02 11:52:46.384  6592  6592 I MMP     : encontrado 10.0.2.2:8082
+01-02 11:52:49.038  6592  6612 I TOUR    : chave
+01-02 11:52:59.258  6592  6592 I MMP     : encontrado 10.0.2.16:9190
+01-02 11:52:59.270  6592  6592 I MMP     : encontrado 10.0.2.2:8080
+01-02 11:52:59.497  6592  6592 I MMP     : encontrado 10.0.2.2:8082
+01-02 11:53:01.216  6592  6592 I MMP     : varrimento de 253 endereços em 1 rede(s)
+01-02 11:53:02.947  6592  6612 I TOUR    : lista
+01-02 11:53:07.199  6592  6612 I TOUR    : basic
+01-02 11:53:17.075  6592  6612 I TOUR    : password-avancadas
+01-02 11:53:22.344  6592  6612 I TOUR    : avancadas
+01-02 11:53:28.373  6592  6612 I TOUR    : sem-ligacao
+01-02 11:53:32.730  6592  6592 I MMP     : varrimento de 253 endereços em 1 rede(s)
+01-02 11:53:42.257  6592  6612 I TOUR    : vazia
+01-02 11:53:50.631  6592  6592 I MMP     : encontrado 10.0.2.2:8080
+01-02 11:53:52.431  6566  6566 I AndroidRuntime: VM exiting with result code 0.
+01-02 11:53:52.667  7545  7545 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 11:53:52.670  7545  7545 I AndroidRuntime: Using default boot image
+01-02 11:53:52.670  7545  7545 I AndroidRuntime: Leaving lock profiling enabled
+01-02 11:53:52.786  7545  7545 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+01-02 11:53:55.156  7566  7566 I MMP     : encontrado 10.0.2.2:8080
+01-02 11:53:55.471  7566  7710 I RESULT  : registado Multi-Monitor Player regie
+01-02 11:53:55.481  7566  7566 I MMP     : encontrado 10.0.2.16:9190
+01-02 11:53:56.247  7566  7566 I MMP     : varrimento de 253 endereços em 1 rede(s)
+01-02 11:53:57.240  7566  7585 I TOUR    : mdns
+01-02 11:53:59.144  7566  7566 I MMP     : encontrado 10.0.2.16:9190
+01-02 11:53:59.590  7566  7566 I MMP     : encontrado 10.0.2.2:8080
+01-02 11:54:01.302  7566  7566 I MMP     : varrimento de 253 endereços em 1 rede(s)
+01-02 11:54:05.548  7566  7566 I MMP     : encontrado 10.0.2.2:8082
+01-02 11:54:07.948  7566  7585 I TOUR    : chave
+01-02 11:54:18.538  7566  7566 I MMP     : encontrado 10.0.2.16:9190
+01-02 11:54:18.991  7566  7566 I MMP     : encontrado 10.0.2.2:8080
+01-02 11:54:19.500  7566  7566 I MMP     : encontrado 10.0.2.2:8082
+01-02 11:54:20.520  7566  7566 I MMP     : varrimento de 253 endereços em 1 rede(s)
+01-02 11:54:22.347  7566  7585 I TOUR    : lista
+01-02 11:54:26.409  7566  7585 I TOUR    : basic
+01-02 11:54:34.745  7566  7585 I TOUR    : password-avancadas
+01-02 11:54:39.372  7566  7585 I TOUR    : avancadas
+01-02 11:54:45.212  7566  7585 I TOUR    : sem-ligacao
+01-02 11:54:49.954  7566  7566 I MMP     : varrimento de 253 endereços em 1 rede(s)
+01-02 11:54:59.459  7566  7585 I TOUR    : vazia
+01-02 11:55:07.923  7566  7566 I MMP     : encontrado 10.0.2.2:8080
+01-02 11:55:09.116  7545  7545 I AndroidRuntime: VM exiting with result code 0.
+01-02 11:55:09.376  8375  8375 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-02 11:55:09.379  8375  8375 I AndroidRuntime: Using default boot image
+01-02 11:55:09.379  8375  8375 I AndroidRuntime: Leaving lock profiling enabled
+01-02 11:55:09.463  8375  8375 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+01-02 11:55:10.964  8391  8391 I MMP     : encontrado 10.0.2.2:8080
+01-02 11:55:12.510  8391  8391 I MMP     : varrimento de 253 endereços em 1 rede(s)
+01-02 11:55:12.564  8391  8537 I RESULT  : registado Multi-Monitor Player regie
+01-02 11:55:12.574  8391  8391 I MMP     : encontrado 10.0.2.16:9190
+01-02 11:55:14.254  8391  8410 I TOUR    : mdns
+01-02 11:55:16.218  8391  8391 I MMP     : encontrado 10.0.2.16:9190
+01-02 11:55:17.317  8391  8391 I MMP     : encontrado 10.0.2.2:8080
+01-02 11:55:18.369  8391  8391 I MMP     : varrimento de 253 endereços em 1 rede(s)
+01-02 11:55:20.844  8391  8391 I MMP     : encontrado 10.0.2.2:8082
+01-02 11:55:23.249  8391  8410 I TOUR    : chave
+01-02 11:55:32.286  8391  8391 I MMP     : encontrado 10.0.2.2:8080
+01-02 11:55:32.397  8391  8391 I MMP     : encontrado 10.0.2.16:9190
+01-02 11:55:32.911  8391  8391 I MMP     : encontrado 10.0.2.2:8082
+01-02 11:55:33.789  8391  8391 I MMP     : varrimento de 253 endereços em 1 rede(s)
+01-02 11:55:35.937  8391  8410 I TOUR    : lista
+01-02 11:55:39.996  8391  8410 I TOUR    : basic
+01-02 11:55:49.937  8391  8410 I TOUR    : password-avancadas
+01-02 11:55:55.600  8391  8410 I TOUR    : avancadas
+01-02 11:56:02.123  8391  8410 I TOUR    : sem-ligacao
+01-02 11:56:07.332  8391  8391 I MMP     : varrimento de 253 endereços em 1 rede(s)
+01-02 11:56:16.869  8391  8410 I TOUR    : vazia
+01-02 11:56:25.232  8391  8391 I MMP     : encontrado 10.0.2.2:8080
+01-02 11:56:27.079  8375  8375 I AndroidRuntime: VM exiting with result code 0.

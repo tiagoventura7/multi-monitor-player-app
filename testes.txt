@@ -1,0 +1,32 @@
+
+com.tiagoventura.mmpapp.TourTest:...
+
+Time: 91.687
+
+OK (3 tests)
+
+
+
+com.tiagoventura.mmpapp.TourTest:...
+
+Time: 76.872
+
+OK (3 tests)
+
+
+
+com.tiagoventura.mmpapp.TourTest:...
+
+Time: 75.794
+
+OK (3 tests)
+
+
+
+com.tiagoventura.mmpapp.TourTest:...
+
+Time: 77.232
+
+OK (3 tests)
+
+
